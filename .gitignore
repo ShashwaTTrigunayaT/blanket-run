@@ -17,7 +17,7 @@ Shashwat_Trigunayat_Resume.pdf
 HiPC_2026_Poster.pdf
 screenshots/
 
-# Python / SAM / Node / Video
+# Python / SAM / Node / Video / Mockups
 .venv/
 .pytest_cache/
 __pycache__/
@@ -27,8 +27,6 @@ samconfig.toml
 node_modules/
 dist/
 frontend/dist.zip
-video/node_modules/
-video/out/
-video/output/*.mp4
-video-production/output/*.mp4
-video-production/output/render.log
+video/
+video-production/
+User Interface/
