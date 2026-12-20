@@ -1,0 +1,1 @@
+# EventBridge auto-release package

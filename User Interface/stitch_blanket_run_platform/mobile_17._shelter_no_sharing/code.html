@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelter: On the Way (No Sharing) — Blanket Run</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'on-background': '#14213D',
+        'surface': '#FFFFFF',
+        'on-surface': '#14213D',
+        'surface-subtle': '#F3F0EB',
+        'on-surface-variant': '#5C677D',
+        'primary': '#D9570B',
+        'on-primary': '#171717',
+        'primary-tint': '#FFEDE7',
+        'on-primary-tint': '#7D2D00',
+        'success': '#1B7F4D',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E7F5EE',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FDECEA',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-tint': '#FFF5DB',
+        'border': '#E5DED3',
+        'outline': '#5C677D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'button': '8px',
+        'card': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page': '16px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'section': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'small': ['"Noto Sans"', 'sans-serif'],
+        'badge': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'section-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'small-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'badge-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Navy Mobile Top Bar -->
+    <header class="sticky top-0 z-20 bg-on-background text-surface px-page py-sm flex items-center justify-between gap-sm shadow-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../mobile-shelter-tracking/ShelterTracking.html" aria-label="Back to live shelter view" class="min-h-[48px] min-w-[48px] -ml-2 inline-flex items-center justify-center rounded-button text-surface hover:bg-surface/10">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-section text-section-md text-surface" data-design-text-token="section-md">Shelter</h1>
+      </div>
+    </header>
+
+    <main class="px-page pt-lg flex flex-col gap-lg">
+      <!-- No sharing notice -->
+      <section class="bg-surface border border-border rounded-card shadow-sm p-lg flex flex-col gap-md" aria-label="Delivery status without live location">
+        <div class="flex items-start gap-md">
+          <span class="w-10 h-10 rounded-button bg-surface-subtle text-on-surface-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_off</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-section text-section-md text-on-background" data-design-text-token="section-md">
+              Asha is on the way. Location is not being shared.
+            </h2>
+            <p class="font-small text-small-sm text-on-surface-variant tabular-nums" data-design-text-token="small-sm">
+              Expected between 8:05 PM – 8:20 PM
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-background border border-border rounded-button p-md">
+          <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">10 blankets for people</p>
+          <p class="font-small text-small-sm text-on-surface-variant" data-design-text-token="small-sm">Station Road Shelter</p>
+        </div>
+
+        <!-- Status steps -->
+        <div class="grid grid-cols-3 gap-xs">
+          <div class="bg-success-tint border border-success/30 rounded-button p-sm flex flex-col items-center gap-xs text-center">
+            <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+            <span class="font-badge text-badge-sm text-on-background" data-design-text-token="badge-sm">Claimed</span>
+          </div>
+          <div class="bg-success-tint border border-success/30 rounded-button p-sm flex flex-col items-center gap-xs text-center">
+            <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+            <span class="font-badge text-badge-sm text-on-background" data-design-text-token="badge-sm">Collected</span>
+          </div>
+          <div class="bg-background border border-border rounded-button p-sm flex flex-col items-center gap-xs text-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+            <span class="font-badge text-badge-sm text-on-surface-variant" data-design-text-token="badge-sm">Delivered</span>
+          </div>
+        </div>
+
+        <button type="button" class="min-h-[48px] w-full px-md bg-on-background text-surface rounded-button font-label text-label-lg inline-flex items-center justify-center gap-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+          <span data-design-text-token="label-lg">Play in Hindi</span>
+        </button>
+      </section>
+
+      <!-- Hindi version card -->
+      <section class="bg-surface border border-border rounded-card shadow-sm p-lg flex flex-col gap-sm" lang="hi" aria-label="Hindi version">
+        <span class="font-badge text-badge-sm text-on-primary-tint uppercase" data-design-text-token="badge-sm">हिन्दी संस्करण</span>
+        <h3 class="font-section text-section-md text-on-background text-balance" data-design-text-token="section-md">आशा रास्ते में हैं। लोकेशन शेयर नहीं की जा रही है।</h3>
+        <p class="font-small text-small-sm text-on-surface-variant" data-design-text-token="small-sm">अनुमानित समय: रात 8:05 – 8:20</p>
+      </section>
+    </main>
+
+    <!-- Compact Navy Bottom Navigation Bar -->
+    <nav aria-label="Shelter navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-on-background text-surface border-t border-surface/10 px-xs py-xs grid grid-cols-4 gap-xs">
+      <a href="../mobile-tonight/TonightMobile.html" class="min-h-[52px] py-xs px-xs rounded-button text-border hover:bg-surface/10 flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">nights_stay</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Tonight</span>
+      </a>
+      <a href="../mobile-live-sharing-off/LiveSharingOff.html" class="min-h-[52px] py-xs px-xs rounded-button text-border hover:bg-surface/10 flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Pickups</span>
+      </a>
+      <a href="../mobile-coordinator-live/CoordinatorLiveMobile.html" class="min-h-[52px] py-xs px-xs rounded-button text-border hover:bg-surface/10 flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Live</span>
+      </a>
+      <a href="../mobile-shelter-no-sharing/ShelterNoSharing.html" aria-current="page" class="min-h-[52px] py-xs px-xs rounded-button bg-surface text-on-background shadow-sm flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px] text-on-primary-tint" aria-hidden="true">roofing</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Shelter</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

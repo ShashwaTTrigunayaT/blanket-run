@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Needs — Blanket Run</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'on-background': '#14213D',
+        'surface': '#FFFFFF',
+        'on-surface': '#14213D',
+        'surface-subtle': '#F3F0EB',
+        'on-surface-variant': '#5C677D',
+        'primary': '#D9570B',
+        'on-primary': '#171717',
+        'primary-tint': '#FFEDE7',
+        'on-primary-tint': '#7D2D00',
+        'success': '#1B7F4D',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E7F5EE',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FDECEA',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-tint': '#FFF5DB',
+        'border': '#E5DED3',
+        'outline': '#5C677D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'button': '8px',
+        'card': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page': '16px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'section': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'small': ['"Noto Sans"', 'sans-serif'],
+        'badge': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'section-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'small-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'badge-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] w-full flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left sidebar: 84px Compact Navy Rail -->
+    <aside class="w-[84px] shrink-0 bg-on-background text-surface flex flex-col items-center min-h-[1024px] py-md gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <a href="../desktop-tonight/Tonight.html" aria-label="Blanket Run Home" class="w-11 h-11 rounded-card bg-primary flex items-center justify-center text-on-primary shadow-sm">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volunteer_activism</span>
+      </a>
+
+      <nav aria-label="Coordinator navigation" class="w-full px-xs flex flex-col gap-xs">
+        <a href="../desktop-tonight/Tonight.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">nights_stay</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Tonight</span>
+        </a>
+        <a href="../desktop-board/Board.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Board</span>
+        </a>
+        <a href="../desktop-inbox/Inbox.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Inbox</span>
+        </a>
+        <a href="../desktop-reports/Reports.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_location_alt</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Reports</span>
+        </a>
+        <a href="../desktop-stock/Stock.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Stock</span>
+        </a>
+        <a href="../desktop-needs/Needs.html" aria-current="page" class="min-h-14 py-xs px-xs rounded-button bg-surface text-on-background shadow-sm flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px] text-on-primary-tint" aria-hidden="true">assignment_late</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Needs</span>
+        </a>
+        <a href="../desktop-places/Places.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">place</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Places</span>
+        </a>
+        <a href="../desktop-visits/Visits.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Visits</span>
+        </a>
+        <a href="../desktop-people/People.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">People</span>
+        </a>
+        <a href="../desktop-updates/Updates.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Updates</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top bar: 64px -->
+      <header class="h-16 bg-surface border-b border-border px-xl flex items-center justify-between gap-lg shrink-0">
+        <div class="flex items-center gap-md">
+          <span class="font-section text-section-md text-on-surface-variant" data-design-text-token="section-md">Blanket Run</span>
+          <span class="text-border">/</span>
+          <h1 class="font-title text-title-lg text-on-background">
+            <span data-design-text-token="title-lg">Needs</span>
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <label class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search places, people, items" class="min-h-[48px] w-[280px] pl-10 pr-md bg-background border border-border rounded-button font-small text-small-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <a href="../desktop-updates/Updates.html" aria-label="Alerts, 1 unread" class="relative min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-button text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-error"></span>
+          </a>
+
+          <div class="inline-flex items-center bg-background border border-border rounded-button p-xs gap-xs" role="group" aria-label="Language switch">
+            <button type="button" class="min-h-[36px] px-md rounded-sm bg-on-background text-surface font-small text-small-sm">English</button>
+            <button type="button" class="min-h-[36px] px-md rounded-sm text-on-surface-variant font-small text-small-sm">Hindi</button>
+          </div>
+
+          <button type="button" aria-label="Profile: Asha" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center">
+            <span class="w-9 h-9 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-lg inline-flex items-center justify-center border border-border">A</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-xl flex flex-col gap-xl max-w-[1200px] w-full">
+        <!-- Filters + Add need -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <select aria-label="Filter by place" class="min-h-[40px] px-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface">
+              <option>All places</option>
+              <option>Station Road Shelter</option>
+              <option>Riverside Shelter</option>
+            </select>
+            <select aria-label="Filter by item" class="min-h-[40px] px-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface">
+              <option>All items</option>
+              <option>Blankets</option>
+              <option>Jackets</option>
+              <option>Food</option>
+            </select>
+            <div class="inline-flex border border-border rounded-button overflow-hidden bg-surface">
+              <button type="button" class="min-h-[40px] px-md bg-on-background text-surface font-small text-small-sm">All</button>
+              <button type="button" class="min-h-[40px] px-md text-on-surface font-small text-small-sm">People</button>
+              <button type="button" class="min-h-[40px] px-md text-on-surface font-small text-small-sm">Animals</button>
+            </div>
+            <div class="inline-flex items-center gap-xs">
+              <button type="button" class="min-h-[40px] px-md rounded-button bg-on-background text-surface font-small text-small-sm">All</button>
+              <button type="button" class="min-h-[40px] px-md rounded-button bg-surface border border-border text-error font-badge text-badge-sm">HIGH</button>
+              <button type="button" class="min-h-[40px] px-md rounded-button bg-surface border border-border text-warning font-badge text-badge-sm">MEDIUM</button>
+              <button type="button" class="min-h-[40px] px-md rounded-button bg-surface border border-border text-success font-badge text-badge-sm">LOW</button>
+            </div>
+          </div>
+
+          <button type="button" class="min-h-[48px] px-lg bg-primary text-on-primary rounded-button font-label text-label-lg inline-flex items-center gap-xs shadow-sm hover:opacity-90">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add need</span>
+          </button>
+        </div>
+
+        <!-- Table (8 cols) + Edit need side panel (4 cols) -->
+        <div class="grid grid-cols-12 gap-xl items-start">
+          <section class="col-span-8 bg-surface border border-border rounded-card shadow-sm overflow-hidden flex flex-col gap-md" aria-label="Needs table">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-background border-b border-border">
+                  <tr>
+                    <th class="px-md py-md font-badge text-badge-sm text-on-surface-variant uppercase">Place</th>
+                    <th class="px-md py-md font-badge text-badge-sm text-on-surface-variant uppercase">Item</th>
+                    <th class="px-md py-md font-badge text-badge-sm text-on-surface-variant uppercase">People or animals</th>
+                    <th class="px-md py-md font-badge text-badge-sm text-on-surface-variant uppercase">Outstanding</th>
+                    <th class="px-md py-md font-badge text-badge-sm text-on-surface-variant uppercase">Urgency</th>
+                    <th class="px-md py-md font-badge text-badge-sm text-on-surface-variant uppercase">Unmet since</th>
+                    <th class="px-md py-md font-badge text-badge-sm text-on-surface-variant uppercase">Priority</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold">Hostel Gate</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">Hot food</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">People</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface tabular-nums">9</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-button bg-error-tint text-error font-badge text-badge-sm">HIGH</span></td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface-variant tabular-nums">7:10 PM</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold tabular-nums">1</td>
+                  </tr>
+                  <tr class="bg-primary-tint/30">
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold">Riverside Shelter</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">Blankets</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">People</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface tabular-nums">10</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-button bg-warning-tint text-warning font-badge text-badge-sm">MEDIUM</span></td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface-variant tabular-nums">8:20 PM</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold tabular-nums inline-flex items-center gap-xs">
+                      <span>2</span>
+                      <span class="material-symbols-outlined text-[16px] text-on-surface-variant" title="Priority ranks urgency first, then time unmet. Ties go to people over animals.">info</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold">Library Block</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">Blankets</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">People</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface tabular-nums">12</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-button bg-warning-tint text-warning font-badge text-badge-sm">MEDIUM</span></td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface-variant tabular-nums">9:10 PM</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold tabular-nums">3</td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold">Market Corner</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">Dog food</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">Animals</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface tabular-nums">6</td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-button bg-surface-subtle text-on-surface-variant font-badge text-badge-sm">LOW</span></td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface-variant tabular-nums">8:45 PM</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold tabular-nums">4</td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold">Station Road Shelter</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">Jackets</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface">People</td>
+                    <td class="px-md py-md">
+                      <div class="font-small text-small-sm text-on-primary-tint font-semibold tabular-nums">minus 2</div>
+                      <div class="mt-xs inline-flex items-center gap-xs px-sm py-xs rounded-button bg-warning-tint border border-warning text-warning font-badge text-badge-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">flag</span>
+                        <span>Less is needed than is already claimed</span>
+                      </div>
+                    </td>
+                    <td class="px-md py-md"><span class="px-sm py-xs rounded-button bg-surface-subtle text-on-surface-variant font-badge text-badge-sm">LOW</span></td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface-variant tabular-nums">7:50 PM</td>
+                    <td class="px-md py-md font-small text-small-sm text-on-surface font-semibold tabular-nums">5</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="px-lg py-md bg-background border-t border-border font-small text-small-sm text-on-surface-variant">
+              Priority ranks urgency first, then time unmet. Ties go to people over animals.
+            </div>
+          </section>
+
+          <!-- Edit need side panel (4 cols) -->
+          <aside class="col-span-4 bg-surface border border-border rounded-card shadow-sm overflow-hidden flex flex-col" aria-label="Edit need">
+            <div class="bg-on-background text-surface px-lg py-md flex flex-col gap-xs">
+              <span class="font-badge text-badge-sm text-border uppercase" data-design-text-token="badge-sm">Edit need</span>
+              <h2 class="font-section text-section-md text-surface" data-design-text-token="section-md">Riverside Shelter</h2>
+            </div>
+
+            <div class="p-lg flex flex-col gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-small text-small-sm text-on-surface font-semibold">Place</span>
+                <select class="min-h-[48px] px-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface">
+                  <option selected>Riverside Shelter</option>
+                  <option>Station Road Shelter</option>
+                  <option>Library Block</option>
+                </select>
+              </label>
+
+              <div class="grid grid-cols-2 gap-sm">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-small text-small-sm text-on-surface font-semibold">Item</span>
+                  <input type="text" value="Blankets" class="min-h-[48px] px-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-small text-small-sm text-on-surface font-semibold">Outstanding</span>
+                  <input type="number" value="10" class="min-h-[48px] px-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface tabular-nums">
+                </label>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <span class="font-small text-small-sm text-on-surface font-semibold">People or animals</span>
+                <div class="grid grid-cols-2 border border-border rounded-button overflow-hidden">
+                  <button type="button" class="min-h-[48px] bg-on-background text-surface font-small text-small-sm">People</button>
+                  <button type="button" class="min-h-[48px] bg-surface text-on-surface-variant font-small text-small-sm">Animals</button>
+                </div>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-small text-small-sm text-on-surface font-semibold">Urgency</span>
+                <select class="min-h-[48px] px-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface">
+                  <option>HIGH</option>
+                  <option selected>MEDIUM</option>
+                  <option>LOW</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-small text-small-sm text-on-surface font-semibold">Notes</span>
+                <textarea rows="3" class="p-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface">Families near the bus stand need blankets after 9 PM.</textarea>
+              </label>
+
+              <div class="grid grid-cols-2 gap-sm pt-xs">
+                <button type="button" class="min-h-[48px] px-md bg-surface text-on-surface border border-border rounded-button font-label text-label-lg hover:bg-surface-subtle">
+                  <span data-design-text-token="label-lg">Cancel</span>
+                </button>
+                <button type="button" class="min-h-[48px] px-md bg-primary text-on-primary rounded-button font-label text-label-lg shadow-sm hover:opacity-90">
+                  <span data-design-text-token="label-lg">Save</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <p class="font-small text-small-sm text-on-surface-variant">Invented sample data for design only.</p>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

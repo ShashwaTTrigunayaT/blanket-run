@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visits (Mobile) — Blanket Run</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'on-background': '#14213D',
+        'surface': '#FFFFFF',
+        'on-surface': '#14213D',
+        'surface-subtle': '#F3F0EB',
+        'on-surface-variant': '#5C677D',
+        'primary': '#D9570B',
+        'on-primary': '#171717',
+        'primary-tint': '#FFEDE7',
+        'on-primary-tint': '#7D2D00',
+        'success': '#1B7F4D',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E7F5EE',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FDECEA',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-tint': '#FFF5DB',
+        'border': '#E5DED3',
+        'outline': '#5C677D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'button': '8px',
+        'card': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page': '16px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'section': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'small': ['"Noto Sans"', 'sans-serif'],
+        'badge': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'section-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'small-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'badge-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Navy Mobile Top Bar -->
+    <header class="sticky top-0 z-20 bg-on-background text-surface px-page py-sm flex items-center justify-between gap-sm shadow-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../mobile-tonight/TonightMobile.html" aria-label="Blanket Run Home" class="w-9 h-9 rounded-button bg-primary flex items-center justify-center text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+        </a>
+        <div class="flex items-center gap-xs">
+          <span class="font-small text-small-sm text-border" data-design-text-token="small-sm">Blanket Run</span>
+          <span class="text-surface/40">/</span>
+          <h1 class="font-section text-section-md text-surface" data-design-text-token="section-md">Visits</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-xs">
+        <a href="../mobile-updates/UpdatesMobile.html" aria-label="Alerts, 1 unread" class="relative min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-button text-surface hover:bg-surface/10">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-error border border-on-background"></span>
+        </a>
+        <button type="button" aria-label="Profile: Asha" class="min-h-[48px] min-w-[40px] inline-flex items-center justify-center">
+          <span class="w-8 h-8 rounded-full bg-primary-tint text-on-primary-tint font-badge text-badge-sm inline-flex items-center justify-center border border-surface/30">A</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page pt-md flex flex-col gap-lg">
+      <!-- Week schedule -->
+      <section class="bg-surface border border-border rounded-card shadow-sm overflow-hidden flex flex-col" aria-label="Week calendar">
+        <div class="bg-surface-subtle border-b border-border px-lg py-md flex items-center justify-between">
+          <h2 class="font-section text-section-md text-on-surface" data-design-text-token="section-md">Week of 14 Dec</h2>
+          <span class="font-small text-small-sm text-on-surface-variant" data-design-text-token="small-sm">5 scheduled</span>
+        </div>
+
+        <div class="p-md flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="w-12 font-badge text-badge-sm text-on-surface-variant shrink-0">Mon 14</span>
+            <div class="flex-1 bg-on-background text-surface rounded-button p-sm flex items-center justify-between gap-sm">
+              <span class="font-small text-small-sm font-semibold">Station Road Shelter, 7:30 PM</span>
+              <span class="font-badge text-badge-sm uppercase text-border shrink-0">Visit</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <span class="w-12 font-badge text-badge-sm text-on-surface-variant shrink-0">Tue 15</span>
+            <div class="flex-1 bg-surface border-2 border-dashed border-primary rounded-button p-sm flex items-center justify-between gap-sm">
+              <span class="font-small text-small-sm text-on-surface font-semibold">Library Block blanket talk, 6 PM</span>
+              <span class="font-badge text-badge-sm uppercase text-on-primary-tint shrink-0">Awareness</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <span class="w-12 font-badge text-badge-sm text-on-surface-variant shrink-0">Wed 16</span>
+            <div class="flex-1 bg-on-background text-surface rounded-button p-sm flex items-center justify-between gap-sm">
+              <span class="font-small text-small-sm font-semibold">Riverside Shelter, 8 PM</span>
+              <span class="font-badge text-badge-sm uppercase text-border shrink-0">Visit</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <span class="w-12 font-badge text-badge-sm text-on-primary-tint font-bold shrink-0">Thu 17</span>
+            <div class="flex-1 bg-on-background text-surface border-2 border-primary rounded-button p-sm flex items-center justify-between gap-sm">
+              <span class="font-small text-small-sm font-semibold">Station Road Shelter, 7:30 PM</span>
+              <span class="font-badge text-badge-sm uppercase text-border shrink-0">Visit</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <span class="w-12 font-badge text-badge-sm text-on-surface-variant shrink-0">Fri 18</span>
+            <div class="flex-1 bg-surface border-2 border-dashed border-primary rounded-button p-sm flex items-center justify-between gap-sm">
+              <span class="font-small text-small-sm text-on-surface font-semibold">Hostel Gate, 5 PM</span>
+              <span class="font-badge text-badge-sm uppercase text-on-primary-tint shrink-0">Awareness</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <span class="w-12 font-badge text-badge-sm text-on-surface-variant shrink-0">Sat 19</span>
+            <div class="flex-1 bg-on-background text-surface rounded-button p-sm flex items-center justify-between gap-sm">
+              <span class="font-small text-small-sm font-semibold">Market Corner feeding, 9 PM</span>
+              <span class="font-badge text-badge-sm uppercase text-border shrink-0">Visit</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Who is going panel -->
+      <aside class="bg-surface border border-border rounded-card shadow-sm overflow-hidden flex flex-col" aria-label="Who is going">
+        <div class="bg-on-background text-surface px-lg py-md flex flex-col gap-xs">
+          <span class="font-badge text-badge-sm text-border uppercase" data-design-text-token="badge-sm">Who is going</span>
+          <h2 class="font-section text-section-md text-surface" data-design-text-token="section-md">Thu 17 Dec · Station Road Shelter</h2>
+        </div>
+
+        <div class="p-lg flex flex-col gap-md">
+          <ul class="flex items-center gap-md">
+            <li class="flex items-center gap-xs">
+              <span class="w-8 h-8 rounded-full bg-primary-tint text-on-primary-tint font-badge text-badge-sm inline-flex items-center justify-center">A</span>
+              <span class="font-small text-small-sm text-on-surface font-semibold">Asha</span>
+            </li>
+            <li class="flex items-center gap-xs">
+              <span class="w-8 h-8 rounded-full bg-surface-subtle text-on-surface font-badge text-badge-sm inline-flex items-center justify-center">R</span>
+              <span class="font-small text-small-sm text-on-surface font-semibold">Ravi</span>
+            </li>
+            <li class="flex items-center gap-xs">
+              <span class="w-8 h-8 rounded-full bg-surface-subtle text-on-surface font-badge text-badge-sm inline-flex items-center justify-center">N</span>
+              <span class="font-small text-small-sm text-on-surface font-semibold">Neha</span>
+            </li>
+          </ul>
+
+          <div class="bg-background rounded-button p-md flex flex-col gap-xs font-small text-small-sm">
+            <div><span class="text-on-surface-variant">Place:</span> <strong class="text-on-surface">Station Road Shelter</strong></div>
+            <div><span class="text-on-surface-variant">Kind:</span> <strong class="text-on-surface">Shelter visit</strong></div>
+            <div><span class="text-on-surface-variant">Time:</span> <strong class="text-on-surface">7:30 PM · repeat weekly</strong></div>
+          </div>
+
+          <button type="button" class="min-h-[48px] w-full px-lg bg-primary text-on-primary rounded-button font-label text-label-lg shadow-sm hover:opacity-90">
+            <span data-design-text-token="label-lg">New visit</span>
+          </button>
+        </div>
+      </aside>
+
+      <p class="font-small text-small-sm text-on-surface-variant pb-sm">Invented sample data for design only.</p>
+    </main>
+
+    <!-- Compact Navy Bottom Navigation Bar -->
+    <nav aria-label="Mobile coordinator navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-on-background text-surface border-t border-surface/10 px-xs py-xs grid grid-cols-5 gap-xs">
+      <a href="../mobile-tonight/TonightMobile.html" class="min-h-[52px] py-xs px-xs rounded-button text-border hover:bg-surface/10 flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">nights_stay</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Tonight</span>
+      </a>
+      <a href="../mobile-board/BoardMobile.html" class="min-h-[52px] py-xs px-xs rounded-button text-border hover:bg-surface/10 flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Board</span>
+      </a>
+      <a href="../mobile-inbox/InboxMobile.html" class="min-h-[52px] py-xs px-xs rounded-button text-border hover:bg-surface/10 flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Inbox</span>
+      </a>
+      <a href="../mobile-stock/StockMobile.html" class="min-h-[52px] py-xs px-xs rounded-button text-border hover:bg-surface/10 flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Stock</span>
+      </a>
+      <a href="../mobile-visits/VisitsMobile.html" aria-current="page" class="min-h-[52px] py-xs px-xs rounded-button bg-surface text-on-background shadow-sm flex flex-col items-center justify-center gap-xs">
+        <span class="material-symbols-outlined text-[20px] text-on-primary-tint" aria-hidden="true">event</span>
+        <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Visits</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

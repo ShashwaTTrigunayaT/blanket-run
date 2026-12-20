@@ -1,0 +1,25 @@
+{
+  "name": "blanket-run-video-production",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion video project for Blanket Run — Winter Hacks 2026",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts BlanketRunFilm output/Blanket_Run_Final.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=192k",
+    "render:win": "remotion render src/index.ts BlanketRunFilm output/Blanket_Run_Final.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=192k --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\"",
+    "still": "remotion still src/index.ts BlanketRunFilm output/Check_Frame.png",
+    "thumbnail": "node scripts/make_thumbnail.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["blanket-run", "remotion", "winter-hacks-2026"],
+  "license": "MIT",
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "puppeteer-core": "^26.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.0.2"
+  }
+}

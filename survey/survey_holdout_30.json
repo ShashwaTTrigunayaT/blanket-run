@@ -1,0 +1,486 @@
+[
+  {
+    "id": 1,
+    "raw_text": "Pranaam, updating regarding the 4 food packets for the stray animals near vivekanand ashram ke paas, they have been safely delivered just now.",
+    "ground_truth": {
+      "intent": "pickup_update",
+      "siteId": "site_vivekanand_ashram",
+      "siteName": "Vivekanand Ashram Rain Basera",
+      "itemType": "food",
+      "targetGroup": "animals",
+      "qty": 4,
+      "change": null,
+      "urgency": null,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 2,
+    "raw_text": "yaar vivekanand ashram shed pe 4 food packets bhejdo na aaj raat hi chahiye urgently",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_vivekanand_ashram",
+      "siteName": "Vivekanand Ashram Rain Basera",
+      "itemType": "food",
+      "targetGroup": "people",
+      "qty": 4,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 3,
+    "raw_text": "Bhai mess ke bahar 15 naye kambal pade hain college main gate pe, thand bahut ho rahi hai raat mein yahan rakh diye hain koi zarooratmand ho toh utha lena jaldi.",
+    "ground_truth": {
+      "intent": "stock_offer",
+      "siteId": "site_nit_main_gate",
+      "siteName": "NIT Raipur Main Gate",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 15,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 6,
+    "raw_text": "अरे भाई, हॉस्पिटल के सामने जो आवारा कुत्ते बैठे हैं ठंड में, उनके लिए 22 कंबल चाहिए कल सुबह तक। बहुत ठिठुर रहे हैं बेचारे।",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_mekahara_gate",
+      "siteName": "Ambedkar Hospital (Mekahara) Gate",
+      "itemType": "blanket",
+      "targetGroup": "animals",
+      "qty": 22,
+      "change": "add",
+      "urgency": 1,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 9,
+    "raw_text": "24 food packets at science college gate ke paas",
+    "ground_truth": {
+      "intent": "spot_report",
+      "siteId": null,
+      "siteName": "science college gate",
+      "itemType": "food",
+      "targetGroup": "people",
+      "qty": 24,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 10,
+    "raw_text": "Bhai boys hostel piche 35 fresh poha packets bach gaye hain, aaj raat hi le lo 3 ghante me expire ho jayenge.",
+    "ground_truth": {
+      "intent": "stock_offer",
+      "siteId": "site_nit_hostel",
+      "siteName": "NIT Hostel Road",
+      "itemType": "food",
+      "targetGroup": "people",
+      "qty": 35,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": 3,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 11,
+    "raw_text": "Hello, reporting that around khamtarai road there are people who need about 15 jackets.",
+    "ground_truth": {
+      "intent": "spot_report",
+      "siteId": null,
+      "siteName": "khamtarai road",
+      "itemType": "jacket",
+      "targetGroup": "people",
+      "qty": 15,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 13,
+    "raw_text": "Bhai suno, H-block ke paas kuch log baithe hain aur thand se halat kharab hai. Lagbhag 22 kambal chahiye urgent, jaldi bhejo koi idhar!",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_nit_hostel",
+      "siteName": "NIT Hostel Road",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 22,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 14,
+    "raw_text": "arre suno na bhai wo kya bolte hain kuch samajh nahi aa raha hai yahan par kya karna hai matlab batao jaldi aaj raat",
+    "ground_truth": {
+      "intent": "unclear",
+      "siteId": null,
+      "siteName": null,
+      "itemType": null,
+      "targetGroup": "people",
+      "qty": null,
+      "change": null,
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": [
+        "siteId",
+        "itemType",
+        "qty"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "raw_text": "tmrw morning tak pls 7 food pkt arrange kr do hostel road cycle stand pe logo ke liye",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_nit_hostel",
+      "siteName": "NIT Hostel Road",
+      "itemType": "food",
+      "targetGroup": "people",
+      "qty": 7,
+      "change": "add",
+      "urgency": 1,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 19,
+    "raw_text": "5 food packets handed over at raipur jn platform 1 side",
+    "ground_truth": {
+      "intent": "pickup_update",
+      "siteId": "site_raipur_jn",
+      "siteName": "Raipur Junction Rain Basera",
+      "itemType": "food",
+      "targetGroup": "people",
+      "qty": 5,
+      "change": null,
+      "urgency": null,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 21,
+    "raw_text": "Respected team, regarding the animals at ashram chowk GE road, please revise our earlier food count down to 14 total.",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_vivekanand_ashram",
+      "siteName": "Vivekanand Ashram Rain Basera",
+      "itemType": "food",
+      "targetGroup": "animals",
+      "qty": 14,
+      "change": "replace",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 27,
+    "raw_text": "Bhai science college gate ke paas 16 log hain jinko food pkt chaiye, thand jyada hai pls jaldi dekho",
+    "ground_truth": {
+      "intent": "spot_report",
+      "siteId": null,
+      "siteName": "science college gate",
+      "itemType": "food",
+      "targetGroup": "people",
+      "qty": 16,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 28,
+    "raw_text": "Arre yaar jaldi suno, hostel road cycle stand pe around 24 log hain jo bht shiver kr rhe hain thand se, urgent 24 kambal chahiye aaj raat hi pls!",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_nit_hostel",
+      "siteName": "NIT Hostel Road",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 24,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 31,
+    "raw_text": "Respected team, 9 donated blankets have been collected and are ready here at GE road NIT gate for the stray animals. Kindly arrange to pick them up.",
+    "ground_truth": {
+      "intent": "stock_offer",
+      "siteId": "site_nit_main_gate",
+      "siteName": "NIT Raipur Main Gate",
+      "itemType": "blanket",
+      "targetGroup": "animals",
+      "qty": 9,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 33,
+    "raw_text": "Bhai GE road NIT gate side 12 jackets aur add kar do extra, kuch aur log aa gaye hain.",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_nit_main_gate",
+      "siteName": "NIT Raipur Main Gate",
+      "itemType": "jacket",
+      "targetGroup": "people",
+      "qty": 12,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 38,
+    "raw_text": "Arey suno na, mekahara emergency gate pe 12 jackets aur bhej do please, thand bhout badh gyi h logoko extra chahiye jaldi",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_mekahara_gate",
+      "siteName": "Ambedkar Hospital (Mekahara) Gate",
+      "itemType": "jacket",
+      "targetGroup": "people",
+      "qty": 12,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 43,
+    "raw_text": "Bhai mess ka stock check karte time 9 kambal extra mil gaye hain, GE road NIT gate pe rakhe hain aake le jao.",
+    "ground_truth": {
+      "intent": "stock_offer",
+      "siteId": "site_nit_main_gate",
+      "siteName": "NIT Raipur Main Gate",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 9,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 45,
+    "raw_text": "Bhai amanaka overbridge pe kuch log hain jo bohot shiver kar rahe hain, around 22 blankets chahiye urgent aaj raat ke liye.",
+    "ground_truth": {
+      "intent": "spot_report",
+      "siteId": null,
+      "siteName": "amanaka overbridge",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 22,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 52,
+    "raw_text": "aur 8 food packets bhej do hostel road cycle stand",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_nit_hostel",
+      "siteName": "NIT Hostel Road",
+      "itemType": "food",
+      "targetGroup": "people",
+      "qty": 8,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 55,
+    "raw_text": "Bhai H-block ke paas lagbhag 30 kambal chahiye logo ke liye, thand bahut hai jaldi arrange karo.",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_nit_hostel",
+      "siteName": "NIT Hostel Road",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 30,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 58,
+    "raw_text": "Arre bhai suno na, station road shed me 15-18 kambal lag re logo ke liye, bahut thand se shiver kr rhe hai sab aaj raat hi arrange kro na jaldi!",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_raipur_jn",
+      "siteName": "Raipur Junction Rain Basera",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 18,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 59,
+    "raw_text": "Make food 35 total at ashram shed.",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_vivekanand_ashram",
+      "siteName": "Vivekanand Ashram Rain Basera",
+      "itemType": "food",
+      "targetGroup": "people",
+      "qty": 35,
+      "change": "replace",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 62,
+    "raw_text": "station road shed pe 30 blankets ka pickup done bhai ghughraati raat hai",
+    "ground_truth": {
+      "intent": "pickup_update",
+      "siteId": "site_raipur_jn",
+      "siteName": "Raipur Junction Rain Basera",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 30,
+      "change": null,
+      "urgency": null,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 64,
+    "raw_text": "arre suno haan matlab woh h-block ke paas jo log hain na unko aur jacket bhej do matlab chaudah jacket aur add kar do list mein",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_nit_hostel",
+      "siteName": "NIT Hostel Road",
+      "itemType": "jacket",
+      "targetGroup": "people",
+      "qty": 14,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 72,
+    "raw_text": "16 kambal chahiye tatibandh flyover pillar ke paas",
+    "ground_truth": {
+      "intent": "spot_report",
+      "siteId": null,
+      "siteName": "tatibandh flyover pillar",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 16,
+      "change": "add",
+      "urgency": 3,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 74,
+    "raw_text": "arre haan wohi nit main gate ke bahar aur teen kambal aur bhej do thoda aur log hain yahan",
+    "ground_truth": {
+      "intent": "need",
+      "siteId": "site_nit_main_gate",
+      "siteName": "NIT Raipur Main Gate",
+      "itemType": "blanket",
+      "targetGroup": "people",
+      "qty": 3,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 77,
+    "raw_text": "NIT main gate ke bahar 6 jkt ready hai pls pick up tmrw kmbl bhi hai sath mein",
+    "ground_truth": {
+      "intent": "stock_offer",
+      "siteId": "site_nit_main_gate",
+      "siteName": "NIT Raipur Main Gate",
+      "itemType": "jacket",
+      "targetGroup": "people",
+      "qty": 6,
+      "change": "add",
+      "urgency": 1,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 79,
+    "raw_text": "11 jackets ready outside NIT main gate.",
+    "ground_truth": {
+      "intent": "stock_offer",
+      "siteId": "site_nit_main_gate",
+      "siteName": "NIT Raipur Main Gate",
+      "itemType": "jacket",
+      "targetGroup": "people",
+      "qty": 11,
+      "change": "add",
+      "urgency": 2,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  },
+  {
+    "id": 81,
+    "raw_text": "Respected coordinator, please note that the 6 blankets meant for the animals have been safely handed over at saraswatinagar phatak.",
+    "ground_truth": {
+      "intent": "pickup_update",
+      "siteId": "site_saraswatinagar_spot",
+      "siteName": "Saraswatinagar Station Spot",
+      "itemType": "blanket",
+      "targetGroup": "animals",
+      "qty": 6,
+      "change": null,
+      "urgency": null,
+      "expiresInHours": null,
+      "missingFields": []
+    }
+  }
+]

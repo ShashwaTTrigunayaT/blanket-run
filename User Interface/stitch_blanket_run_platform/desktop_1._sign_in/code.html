@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Blanket Run</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'on-background': '#14213D',
+        'surface': '#FFFFFF',
+        'on-surface': '#14213D',
+        'surface-subtle': '#F3F0EB',
+        'on-surface-variant': '#5C677D',
+        'primary': '#D9570B',
+        'on-primary': '#171717',
+        'primary-tint': '#FFEDE7',
+        'on-primary-tint': '#7D2D00',
+        'success': '#1B7F4D',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E7F5EE',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FDECEA',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-tint': '#FFF5DB',
+        'border': '#E5DED3',
+        'outline': '#5C677D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'button': '8px',
+        'card': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page': '16px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'section': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'small': ['"Noto Sans"', 'sans-serif'],
+        'badge': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'section-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'small-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'badge-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] w-full grid grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left column: Full-bleed blanket distribution background with deep navy scrim -->
+    <section class="relative col-span-12 lg:col-span-6 bg-on-background text-surface p-2xl flex flex-col justify-between gap-xl overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYJlysJXzmV8oJeHzzvmRwriaY8vfN10AUEBSnJuGX1tMsrAHm95nvexWmeLSZwB9PfvBsah0l64ywc_2wFUAth7pSnUZs2Su_UbKJT3EbsyhQM38dVTzTWLnzPdBcwdI9DMtUT6edm4u6Qg7k-bXCFpAmsWSltdS_7rZnQHRGkxhVTadA6vSthUwMZT3E5YHnfg_XrQT3E92r2ghvT8EAwVCIvMRR9YkkKJjO6p10vQS42ktONYx_soRXC_Oh814" alt="Evening winter blanket distribution drive in India" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t from-on-background/95 via-on-background/70 to-on-background/80" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex items-center gap-sm">
+        <div class="w-10 h-10 rounded-button bg-primary flex items-center justify-center text-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volunteer_activism</span>
+        </div>
+        <span class="font-section text-section-md text-surface" data-design-text-token="section-md">Blanket Run</span>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-md max-w-[440px] mt-auto">
+        <h1 class="font-title text-title-lg text-surface text-balance">
+          <span data-design-text-token="title-lg">Everyone sees who is doing what, and what changed</span>
+        </h1>
+        <p class="font-body text-body-md text-border text-pretty">
+          <span data-design-text-token="body-md">Winter blankets, jackets and food, coordinated by student volunteers for people and street animals.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Right column: Cream canvas with Sign in card + Loading state preview -->
+    <section class="col-span-12 lg:col-span-6 bg-background p-2xl flex flex-col justify-between gap-lg">
+      <header class="flex items-center justify-end">
+        <div class="inline-flex items-center bg-surface border border-border rounded-button p-xs gap-xs" role="group" aria-label="Language switch">
+          <button type="button" class="min-h-[36px] px-md rounded-sm bg-on-background text-surface font-small text-small-sm">
+            <span data-design-text-token="small-sm">English</span>
+          </button>
+          <button type="button" class="min-h-[36px] px-md rounded-sm text-on-surface-variant hover:text-on-surface font-small text-small-sm">
+            <span data-design-text-token="small-sm">Hindi</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="w-full max-w-[420px] mx-auto my-auto flex flex-col gap-md">
+        <form id="desktop-signin-form" class="bg-surface border border-border rounded-card p-xl shadow-sm flex flex-col gap-md" novalidate>
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-lg text-on-surface">
+              <span data-design-text-token="title-lg">Sign in</span>
+            </h2>
+            <p class="font-small text-small-sm text-on-surface-variant">
+              <span data-design-text-token="small-sm">Use your volunteer email to continue.</span>
+            </p>
+          </div>
+
+          <!-- Wrong password alert banner -->
+          <div id="desktop-pw-banner" role="alert" class="bg-error-tint border border-error rounded-button px-md py-sm flex items-start gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-error shrink-0 mt-xs" aria-hidden="true">error</span>
+            <span class="font-small text-small-sm text-error" data-design-text-token="small-sm">Wrong password for this email. Try again or reset it.</span>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email</span>
+            <input type="email" value="asha@blanketrun.org" placeholder="you@blanketrun.org" inputmode="email" class="min-h-[48px] w-full px-md py-sm bg-surface text-on-surface border border-border rounded-button font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <div class="flex flex-col gap-xs">
+            <label for="desktop-pw-input" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="desktop-pw-input" type="password" value="winter2026" aria-invalid="true" aria-describedby="desktop-pw-banner" class="min-h-[48px] w-full pl-md pr-14 py-sm bg-surface text-on-surface border-2 border-error rounded-button font-body text-body-md focus:border-error focus:ring-1 focus:ring-error">
+              <button type="button" id="desktop-toggle-pw" aria-label="Show password" class="absolute right-0 min-h-[48px] min-w-[48px] inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-button">
+                <span id="desktop-toggle-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <div class="flex justify-end">
+              <a href="#" class="min-h-[48px] inline-flex items-center font-small text-small-sm text-on-primary-tint hover:underline">
+                <span data-design-text-token="small-sm">Forgot password</span>
+              </a>
+            </div>
+          </div>
+
+          <button id="desktop-signin-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="min-h-[48px] w-full px-lg bg-primary text-on-primary rounded-button font-label text-label-lg inline-flex items-center justify-center gap-sm shadow-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Sign in</span>
+          </button>
+
+          <div class="flex items-center gap-md py-xs">
+            <hr class="flex-1 border-border">
+            <span class="font-small text-small-sm text-on-surface-variant" data-design-text-token="small-sm">New volunteer?</span>
+            <hr class="flex-1 border-border">
+          </div>
+
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[48px] w-full px-lg bg-surface text-on-surface border border-border rounded-button font-label text-label-lg inline-flex items-center justify-center hover:bg-surface-subtle">
+            <span data-design-text-token="label-lg">Create account</span>
+          </button>
+        </form>
+
+        <!-- Loading state preview card -->
+        <div class="bg-surface border border-border rounded-card p-lg shadow-sm flex flex-col gap-sm">
+          <span class="font-badge text-badge-sm text-on-surface-variant uppercase" data-design-text-token="badge-sm">Loading state</span>
+          <button type="button" disabled class="min-h-[48px] w-full px-lg bg-primary/70 text-on-primary rounded-button font-label text-label-lg inline-flex items-center justify-center gap-sm cursor-wait">
+            <span class="w-4 h-4 border-2 border-on-primary border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Signing in...</span>
+          </button>
+        </div>
+      </main>
+
+      <div aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const pw = document.getElementById('desktop-pw-input');
+      const toggle = document.getElementById('desktop-toggle-pw');
+      const icon = document.getElementById('desktop-toggle-icon');
+      const banner = document.getElementById('desktop-pw-banner');
+
+      toggle.addEventListener('click', function () {
+        const isPw = pw.type === 'password';
+        pw.type = isPw ? 'text' : 'password';
+        icon.textContent = isPw ? 'visibility_off' : 'visibility';
+        toggle.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+      });
+
+      pw.addEventListener('input', function () {
+        banner.classList.add('hidden');
+        pw.classList.remove('border-2', 'border-error');
+        pw.classList.add('border', 'border-border');
+        pw.removeAttribute('aria-invalid');
+      });
+      const form = document.getElementById('desktop-signin-form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = '../desktop-tonight/Tonight.html';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,388 @@
+{
+  "scene01": [
+    {
+      "start": 0.7,
+      "end": 2.76,
+      "text": "On a cold winter night, a blanket can mean"
+    },
+    {
+      "start": 2.78,
+      "end": 5.17,
+      "text": "the difference between discomfort and warmth."
+    },
+    {
+      "start": 5.34,
+      "end": 7.61,
+      "text": "But getting the right resources to the right people"
+    },
+    {
+      "start": 7.63,
+      "end": 9.14,
+      "text": "is not always simple."
+    }
+  ],
+  "scene02": [
+    {
+      "start": 0.8,
+      "end": 3.84,
+      "text": "Volunteer groups collect blankets, jackets and food."
+    },
+    {
+      "start": 4.01,
+      "end": 5.98,
+      "text": "But the challenge begins after collection."
+    },
+    {
+      "start": 6.15,
+      "end": 9.32,
+      "text": "Shelter requirements change, resources become scarce,"
+    },
+    {
+      "start": 9.42,
+      "end": 11.87,
+      "text": "and volunteers need to coordinate deliveries without"
+    },
+    {
+      "start": 11.89,
+      "end": 15.27,
+      "text": "conflicting claims. An NSS volunteer survey confirmed"
+    },
+    {
+      "start": 15.29,
+      "end": 18.06,
+      "text": "the top pain point: last-minute shelter and spot"
+    },
+    {
+      "start": 18.08,
+      "end": 19.01,
+      "text": "need changes."
+    }
+  ],
+  "scene03": [
+    {
+      "start": 0.65,
+      "end": 3.68,
+      "text": "Meet Blanket Run, a winter relief coordination platform"
+    },
+    {
+      "start": 3.7,
+      "end": 6.44,
+      "text": "that connects volunteers, available stock and urgent"
+    },
+    {
+      "start": 6.46,
+      "end": 8.19,
+      "text": "needs through one intelligent system."
+    },
+    {
+      "start": 8.35,
+      "end": 10.49,
+      "text": "Every screen reads the same live plan."
+    }
+  ],
+  "scene04": [
+    {
+      "start": 0.8,
+      "end": 2.87,
+      "text": "At the heart of Blanket Run is a min-cost"
+    },
+    {
+      "start": 2.89,
+      "end": 4.47,
+      "text": "flow optimisation engine."
+    },
+    {
+      "start": 4.63,
+      "end": 7.28,
+      "text": "It evaluates available resources against shelter"
+    },
+    {
+      "start": 7.3,
+      "end": 10.26,
+      "text": "needs, urgency, distance and waiting time."
+    },
+    {
+      "start": 10.43,
+      "end": 13.23,
+      "text": "When donations are limited, it calculates an allocation"
+    },
+    {
+      "start": 13.25,
+      "end": 15.21,
+      "text": "plan to help route scarce stock where it is"
+    },
+    {
+      "start": 15.23,
+      "end": 18.54,
+      "text": "most needed. Urgency and waiting days set priority."
+    },
+    {
+      "start": 18.71,
+      "end": 21.77,
+      "text": "People needs carry extra weight, distance sets cost,"
+    },
+    {
+      "start": 21.86,
+      "end": 23.72,
+      "text": "and food expiring soon is ignored."
+    }
+  ],
+  "scene05": [
+    {
+      "start": 0.8,
+      "end": 3.12,
+      "text": "An allocation plan is only useful if it can"
+    },
+    {
+      "start": 3.14,
+      "end": 4.61,
+      "text": "be executed reliably."
+    },
+    {
+      "start": 4.78,
+      "end": 7.71,
+      "text": "Blanket Run uses atomic database transactions to"
+    },
+    {
+      "start": 7.73,
+      "end": 9.54,
+      "text": "prevent duplicate pickup claims."
+    },
+    {
+      "start": 9.7,
+      "end": 12.03,
+      "text": "When requirements change, real-time updates help"
+    },
+    {
+      "start": 12.05,
+      "end": 14.62,
+      "text": "connected participants stay in sync and the delivery"
+    },
+    {
+      "start": 14.64,
+      "end": 16.45,
+      "text": "plan can be recalculated."
+    },
+    {
+      "start": 16.62,
+      "end": 19.3,
+      "text": "Four writes share one transaction and an idempotency"
+    },
+    {
+      "start": 19.32,
+      "end": 22.49,
+      "text": "key. When Raipur Junction's need rises by three,"
+    },
+    {
+      "start": 22.5,
+      "end": 24.91,
+      "text": "unmet need moves from sixteen to nineteen."
+    }
+  ],
+  "scene06": [
+    {
+      "start": 0.8,
+      "end": 3.75,
+      "text": "Volunteers can report updates in Hindi, Hinglish"
+    },
+    {
+      "start": 3.77,
+      "end": 7.02,
+      "text": "or English. Voice notes are transcribed and AI-assisted"
+    },
+    {
+      "start": 7.04,
+      "end": 9.37,
+      "text": "extraction prepares structured drafts."
+    },
+    {
+      "start": 9.54,
+      "end": 12.22,
+      "text": "Donation photographs can also be analysed to create"
+    },
+    {
+      "start": 12.24,
+      "end": 15.25,
+      "text": "stock-offer drafts, while coordinators retain control"
+    },
+    {
+      "start": 15.27,
+      "end": 16.9,
+      "text": "over what enters the live system."
+    },
+    {
+      "start": 17.07,
+      "end": 18.23,
+      "text": "Hinglish works too."
+    },
+    {
+      "start": 18.39,
+      "end": 20.65,
+      "text": "A vague message leaves quantity empty instead of"
+    },
+    {
+      "start": 20.67,
+      "end": 21.24,
+      "text": "guessing."
+    }
+  ],
+  "scene07": [
+    {
+      "start": 0.8,
+      "end": 3.53,
+      "text": "Blanket Run also responds to changing conditions."
+    },
+    {
+      "start": 3.69,
+      "end": 6.44,
+      "text": "Weather forecasts can increase the priority of active"
+    },
+    {
+      "start": 6.46,
+      "end": 7.72,
+      "text": "needs on colder nights."
+    },
+    {
+      "start": 7.89,
+      "end": 10.99,
+      "text": "With consent-based volunteer location sharing, shelters"
+    },
+    {
+      "start": 11.01,
+      "end": 13.63,
+      "text": "and coordinators can view estimated arrival times"
+    },
+    {
+      "start": 13.65,
+      "end": 15.3,
+      "text": "and follow delivery progress."
+    },
+    {
+      "start": 15.47,
+      "end": 17.64,
+      "text": "No consent, no location update."
+    },
+    {
+      "start": 17.81,
+      "end": 20.71,
+      "text": "With sharing on, a recorded ping returns two point"
+    },
+    {
+      "start": 20.73,
+      "end": 23.19,
+      "text": "seven kilometres and an eight minute ETA."
+    }
+  ],
+  "scene08": [
+    {
+      "start": 0.7,
+      "end": 4.17,
+      "text": "Automated claim release, waiting-time priority, role-based"
+    },
+    {
+      "start": 4.19,
+      "end": 6.4,
+      "text": "permissions and escalation workflows add another"
+    },
+    {
+      "start": 6.42,
+      "end": 8.45,
+      "text": "layer of operational reliability."
+    },
+    {
+      "start": 8.62,
+      "end": 11.68,
+      "text": "Spoken Hindi confirmations help make delivery communication"
+    },
+    {
+      "start": 11.7,
+      "end": 14.36,
+      "text": "more accessible. A volunteer gets forbidden when"
+    },
+    {
+      "start": 14.38,
+      "end": 15.45,
+      "text": "assigning a pickup."
+    },
+    {
+      "start": 15.61,
+      "end": 17.58,
+      "text": "Real escalations appear in Updates."
+    },
+    {
+      "start": 18.21,
+      "end": 24.69,
+      "text": "नमस्ते। Raipur Junction Rain Basera के लिए 10 कंबल आ रहे हैं। Asha रास्ते में हैं।",
+      "sub": "Hello. 10 blankets are on the way to Raipur Junction Rain Basera. Asha is on the way."
+    }
+  ],
+  "scene09": [
+    {
+      "start": 0.8,
+      "end": 4.12,
+      "text": "Built on AWS serverless infrastructure, Blanket Run"
+    },
+    {
+      "start": 4.14,
+      "end": 8.1,
+      "text": "combines API Gateway, Lambda and DynamoDB with real-time"
+    },
+    {
+      "start": 8.12,
+      "end": 11.14,
+      "text": "WebSockets. EventBridge and Step Functions automate"
+    },
+    {
+      "start": 11.16,
+      "end": 14.66,
+      "text": "operational workflows, while AWS identity and AI"
+    },
+    {
+      "start": 14.68,
+      "end": 17.74,
+      "text": "services support secure, intelligent coordination."
+    }
+  ],
+  "scene10": [
+    {
+      "start": 0.8,
+      "end": 3.84,
+      "text": "In our documented concurrency test, fifty simultaneous"
+    },
+    {
+      "start": 3.86,
+      "end": 6.54,
+      "text": "claims produced zero overbooked pickups and zero"
+    },
+    {
+      "start": 6.56,
+      "end": 9.46,
+      "text": "server errors. Fourteen unit tests passed."
+    },
+    {
+      "start": 9.63,
+      "end": 12.12,
+      "text": "Blanket Run. When a shelter's needs change on a"
+    },
+    {
+      "start": 12.14,
+      "end": 14.6,
+      "text": "cold night, the delivery plan adjusts and nothing"
+    },
+    {
+      "start": 14.62,
+      "end": 15.83,
+      "text": "is promised twice."
+    },
+    {
+      "start": 16.0,
+      "end": 19.02,
+      "text": "Separately, on the seventy-message dev set, exact"
+    },
+    {
+      "start": 19.04,
+      "end": 21.36,
+      "text": "four-field match was fifty-one out of seventy."
+    }
+  ]
+}

@@ -1,0 +1,805 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Blanket Run — Winter Relief Coordination Platform (Levels 1-9+)
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 29
+    MemorySize: 256
+    Layers:
+      - !Ref DepsLayer
+    Environment:
+      Variables:
+        SITES_TABLE: !Ref SitesTable
+        STOCK_TABLE: !Ref StockTable
+        NEEDS_TABLE: !Ref NeedsTable
+        PICKUPS_TABLE: !Ref PickupsTable
+        DRAFTS_TABLE: !Ref DraftsTable
+        CONNECTIONS_TABLE: !Ref ConnectionsTable
+        PLANNER_STATE_TABLE: !Ref PlannerStateTable
+        IDEMPOTENCY_TABLE: !Ref IdempotencyTable
+        REPORTS_TABLE: !Ref ReportsTable
+        UPDATES_TABLE: !Ref UpdatesTable
+        VOICE_BUCKET: !Ref VoiceBucket
+        WS_API_ENDPOINT: !Sub "https://${WebSocketApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+        COORDINATOR_ACCESS_CODE: !Ref CoordinatorAccessCode
+        CLAIM_TIMEOUT_SEC: !Ref ClaimTimeoutSec
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+        GEMINI_API_KEY: !Ref GeminiApiKey
+        COGNITO_USER_POOL_ID: !Ref UserPool
+        COGNITO_CLIENT_ID: !Ref UserPoolClient
+        VERIFIED_PERMISSIONS_POLICY_STORE_ID: !Ref PolicyStore
+        SHARING_TABLE: !Ref SharingTable
+        LOCATIONS_TABLE: !Ref LocationsTable
+
+Parameters:
+  CoordinatorAccessCode:
+    Type: String
+    Default: "blanket2026"
+    NoEcho: true
+  ClaimTimeoutSec:
+    Type: Number
+    Default: 120
+  BedrockModelId:
+    Type: String
+    Default: "amazon.nova-lite-v1:0"
+  GeminiApiKey:
+    Type: String
+    Default: ""
+    NoEcho: true
+
+Resources:
+  # ==================== SHARED DEPENDENCIES LAYER ====================
+  DepsLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: BlanketRunDepsLayer
+      Description: Shared networkx and requests dependencies for Blanket Run Lambdas
+      ContentUri: layers/deps/
+      CompatibleRuntimes:
+        - python3.12
+    Metadata:
+      BuildMethod: python3.12
+
+  # ==================== DYNAMODB TABLES ====================
+  SitesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: siteId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: siteId
+          KeyType: HASH
+
+  StockTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      AttributeDefinitions:
+        - AttributeName: siteId
+          AttributeType: S
+        - AttributeName: stockKey
+          AttributeType: S
+      KeySchema:
+        - AttributeName: siteId
+          KeyType: HASH
+        - AttributeName: stockKey
+          KeyType: RANGE
+
+  NeedsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      AttributeDefinitions:
+        - AttributeName: siteId
+          AttributeType: S
+        - AttributeName: needKey
+          AttributeType: S
+      KeySchema:
+        - AttributeName: siteId
+          KeyType: HASH
+        - AttributeName: needKey
+          KeyType: RANGE
+
+  PickupsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      AttributeDefinitions:
+        - AttributeName: pickupId
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+        - AttributeName: leadVolunteer
+          AttributeType: S
+        - AttributeName: updatedAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pickupId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+        - IndexName: GSI2
+          KeySchema:
+            - AttributeName: leadVolunteer
+              KeyType: HASH
+            - AttributeName: updatedAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  DraftsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      AttributeDefinitions:
+        - AttributeName: draftId
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: draftId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  ConnectionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      TimeToLiveSpecification:
+        AttributeName: expiresAtEpoch
+        Enabled: true
+      AttributeDefinitions:
+        - AttributeName: connectionId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: connectionId
+          KeyType: HASH
+
+  PlannerStateTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      AttributeDefinitions:
+        - AttributeName: stateId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: stateId
+          KeyType: HASH
+
+  IdempotencyTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      TimeToLiveSpecification:
+        AttributeName: expiresAtEpoch
+        Enabled: true
+      AttributeDefinitions:
+        - AttributeName: tokenKey
+          AttributeType: S
+      KeySchema:
+        - AttributeName: tokenKey
+          KeyType: HASH
+
+  ReportsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      AttributeDefinitions:
+        - AttributeName: reportId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: reportId
+          KeyType: HASH
+
+  UpdatesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      TimeToLiveSpecification:
+        AttributeName: expiresAtEpoch
+        Enabled: true
+      AttributeDefinitions:
+        - AttributeName: feedKey
+          AttributeType: S
+        - AttributeName: sortKey
+          AttributeType: S
+      KeySchema:
+        - AttributeName: feedKey
+          KeyType: HASH
+        - AttributeName: sortKey
+          KeyType: RANGE
+
+  # ==================== S3 VOICE BUCKET ====================
+  VoiceBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ["*"]
+            AllowedMethods: [GET, PUT, HEAD]
+            AllowedOrigins: ["*"]
+            MaxAge: 3600
+
+  # ==================== HTTP API ====================
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, PUT, OPTIONS]
+        AllowHeaders:
+          - Content-Type
+          - X-User-Name
+          - X-User-Role
+          - X-Access-Code
+          - X-Client-Token
+          - X-Shelter-Token
+          - Authorization
+
+  # ==================== WEBSOCKET API ====================
+  WebSocketApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: BlanketRunWebSocketApi
+      ProtocolType: WEBSOCKET
+      RouteSelectionExpression: "$request.body.action"
+
+  WsConnectIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref WebSocketApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WsHandlerFunction.Arn}/invocations"
+
+  WsConnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref WebSocketApi
+      RouteKey: "$connect"
+      Target: !Sub "integrations/${WsConnectIntegration}"
+
+  WsDisconnectRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref WebSocketApi
+      RouteKey: "$disconnect"
+      Target: !Sub "integrations/${WsConnectIntegration}"
+
+  WsDefaultRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref WebSocketApi
+      RouteKey: "$default"
+      Target: !Sub "integrations/${WsConnectIntegration}"
+
+  WsStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref WebSocketApi
+      StageName: prod
+      AutoDeploy: true
+
+  WsInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref WsHandlerFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/*"
+
+  # ==================== LAMBDA FUNCTIONS ====================
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.api.lambda_handler
+      Environment:
+        Variables:
+          ESCALATION_STATE_MACHINE_ARN: !Ref EscalationStateMachine
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SitesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref StockTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NeedsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PickupsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DraftsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PlannerStateTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref IdempotencyTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReportsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UpdatesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SharingTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref LocationsTable
+        - S3CrudPolicy:
+            BucketName: !Ref VoiceBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - cognito-idp:InitiateAuth
+                - cognito-idp:SignUp
+                - cognito-idp:AdminConfirmSignUp
+                - cognito-idp:AdminAddUserToGroup
+                - cognito-idp:GetUser
+                - verifiedpermissions:IsAuthorizedWithToken
+                - verifiedpermissions:IsAuthorized
+                - states:StartExecution
+                - bedrock:Converse
+                - bedrock:InvokeModel
+                - polly:SynthesizeSpeech
+              Resource: "*"
+      Events:
+        ProxyApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /{proxy+}
+            Method: ANY
+
+  IntakeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: intake_agent.handler.lambda_handler
+      Timeout: 29
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref SitesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DraftsTable
+        - S3ReadPolicy:
+            BucketName: !Ref VoiceBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:Converse
+                - transcribe:StartTranscriptionJob
+                - transcribe:GetTranscriptionJob
+              Resource: "*"
+      Events:
+        IntakeText:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /inbox/intake
+            Method: POST
+        IntakeVoice:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /inbox/voice
+            Method: POST
+
+  WsHandlerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.ws.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ConnectionsTable
+
+  BroadcastFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.broadcast.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ConnectionsTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref PlannerStateTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - execute-api:ManageConnections
+              Resource: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/prod/POST/@connections/*"
+      Events:
+        PickupsStream:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt PickupsTable.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 10
+        PlannerStream:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt PlannerStateTable.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 5
+        DraftsStream:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt DraftsTable.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 5
+        ReportsStream:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ReportsTable.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 5
+
+  AutoReleaseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: auto_release.handler.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PickupsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref StockTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NeedsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SitesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PlannerStateTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UpdatesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SharingTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref LocationsTable
+      Events:
+        EveryMinute:
+          Type: Schedule
+          Properties:
+            Schedule: rate(1 minute)
+
+  # ==================== COGNITO & VERIFIED PERMISSIONS (LEVEL 9) ====================
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: BlanketRunUserPool
+      AutoVerifiedAttributes:
+        - email
+      UsernameAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+          RequireUppercase: false
+      Schema:
+        - Name: email
+          AttributeDataType: String
+          Required: true
+          Mutable: true
+        - Name: name
+          AttributeDataType: String
+          Required: false
+          Mutable: true
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: BlanketRunWebClient
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+        - ALLOW_USER_SRP_AUTH
+
+  CoordinatorGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: coordinator
+      UserPoolId: !Ref UserPool
+      Description: Coordinators with full approval, stock, needs, and replan access
+
+  VolunteerGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: volunteer
+      UserPoolId: !Ref UserPool
+      Description: Volunteers who can claim and update pickups and submit reports
+
+  ShelterGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: shelter
+      UserPoolId: !Ref UserPool
+      Description: Shelter contacts with read-only tracking access
+
+  PolicyStore:
+    Type: AWS::VerifiedPermissions::PolicyStore
+    Properties:
+      ValidationSettings:
+        Mode: STRICT
+      Schema:
+        CedarJson: !Sub |
+          {
+            "BlanketRun": {
+              "entityTypes": {
+                "User": {
+                  "shape": {
+                    "type": "Record",
+                    "attributes": {}
+                  },
+                  "memberOfTypes": ["UserGroup"]
+                },
+                "UserGroup": {
+                  "shape": {
+                    "type": "Record",
+                    "attributes": {}
+                  }
+                },
+                "Resource": {
+                  "shape": {
+                    "type": "Record",
+                    "attributes": {}
+                  }
+                }
+              },
+              "actions": {
+                "approve_draft": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } },
+                "manage_stock": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } },
+                "manage_needs": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } },
+                "replan": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } },
+                "approve_report": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } },
+                "reset_demo": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } },
+                "claim_pickup": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } },
+                "submit_report": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } },
+                "view_tonight": { "appliesTo": { "principalTypes": ["User"], "resourceTypes": ["Resource"] } }
+              }
+            }
+          }
+
+  IdentitySource:
+    Type: AWS::VerifiedPermissions::IdentitySource
+    Properties:
+      PolicyStoreId: !Ref PolicyStore
+      PrincipalEntityType: "BlanketRun::User"
+      Configuration:
+        CognitoUserPoolConfiguration:
+          UserPoolArn: !GetAtt UserPool.Arn
+          ClientIds:
+            - !Ref UserPoolClient
+          GroupConfiguration:
+            GroupEntityType: "BlanketRun::UserGroup"
+
+  CoordinatorPolicy:
+    Type: AWS::VerifiedPermissions::Policy
+    Properties:
+      PolicyStoreId: !Ref PolicyStore
+      Definition:
+        Static:
+          Statement: !Sub |
+            permit(
+              principal in BlanketRun::UserGroup::"${UserPool}|coordinator",
+              action,
+              resource
+            );
+
+  VolunteerPolicy:
+    Type: AWS::VerifiedPermissions::Policy
+    Properties:
+      PolicyStoreId: !Ref PolicyStore
+      Definition:
+        Static:
+          Statement: !Sub |
+            permit(
+              principal in BlanketRun::UserGroup::"${UserPool}|volunteer",
+              action in [
+                BlanketRun::Action::"claim_pickup",
+                BlanketRun::Action::"submit_report",
+                BlanketRun::Action::"view_tonight"
+              ],
+              resource
+            );
+
+  ShelterPolicy:
+    Type: AWS::VerifiedPermissions::Policy
+    Properties:
+      PolicyStoreId: !Ref PolicyStore
+      Definition:
+        Static:
+          Statement: !Sub |
+            permit(
+              principal in BlanketRun::UserGroup::"${UserPool}|shelter",
+              action in [
+                BlanketRun::Action::"view_tonight"
+              ],
+              resource
+            );
+
+  # ==================== ESCALATION (LEVEL 10: STEP FUNCTIONS) ====================
+  EscalationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: escalation.handler.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PickupsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ConnectionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UpdatesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SharingTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref LocationsTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - execute-api:ManageConnections
+              Resource: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${WebSocketApi}/*"
+
+  EscalationStateMachine:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Definition:
+        Comment: Escalate unclaimed urgent pickups (remind volunteers, then alert coordinator)
+        StartAt: WaitRemind
+        States:
+          WaitRemind:
+            Type: Wait
+            SecondsPath: "$.remindWaitSec"
+            Next: CheckAndRemind
+          CheckAndRemind:
+            Type: Task
+            Resource: !GetAtt EscalationFunction.Arn
+            Parameters:
+              pickupId.$: "$.pickupId"
+              alertWaitSec.$: "$.alertWaitSec"
+              action: "remind"
+            Next: IsStillUnclaimed
+          IsStillUnclaimed:
+            Type: Choice
+            Choices:
+              - Variable: "$.stillUnclaimed"
+                BooleanEquals: true
+                Next: WaitAlert
+            Default: Done
+          WaitAlert:
+            Type: Wait
+            SecondsPath: "$.alertWaitSec"
+            Next: EscalateToCoordinator
+          EscalateToCoordinator:
+            Type: Task
+            Resource: !GetAtt EscalationFunction.Arn
+            Parameters:
+              pickupId.$: "$.pickupId"
+              action: "alert"
+            End: true
+          Done:
+            Type: Succeed
+      Policies:
+        - LambdaInvokePolicy:
+            FunctionName: !Ref EscalationFunction
+
+  # ==================== WEATHER FORECAST (LEVEL 11) ====================
+  WeatherForecastFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: weather.handler.lambda_handler
+      Environment:
+        Variables:
+          COLD_NIGHT_THRESHOLD_C: "10.0"
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NeedsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref StockTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PickupsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SitesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PlannerStateTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UpdatesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SharingTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref LocationsTable
+      Events:
+        EverySixHours:
+          Type: Schedule
+          Properties:
+            Schedule: rate(6 hours)
+
+  # ==================== LIVE TRACKING TABLES (LEVEL 14) ====================
+  SharingTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pickupId
+          AttributeType: S
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pickupId
+          KeyType: HASH
+        - AttributeName: userId
+          KeyType: RANGE
+
+  LocationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      TimeToLiveSpecification:
+        AttributeName: expiresAtEpoch
+        Enabled: true
+      AttributeDefinitions:
+        - AttributeName: pickupId
+          AttributeType: S
+        - AttributeName: ts
+          AttributeType: N
+      KeySchema:
+        - AttributeName: pickupId
+          KeyType: HASH
+        - AttributeName: ts
+          KeyType: RANGE
+
+Outputs:
+  HttpApiUrl:
+    Description: HTTP API endpoint
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  WebSocketUrl:
+    Description: WebSocket API endpoint
+    Value: !Sub "wss://${WebSocketApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
+  VoiceBucketName:
+    Description: S3 bucket for voice notes
+    Value: !Ref VoiceBucket
+  CognitoUserPoolId:
+    Description: Cognito User Pool ID
+    Value: !Ref UserPool
+  CognitoClientId:
+    Description: Cognito App Client ID
+    Value: !Ref UserPoolClient
+  PolicyStoreId:
+    Description: Amazon Verified Permissions Policy Store ID
+    Value: !Ref PolicyStore

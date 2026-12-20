@@ -1,0 +1,34 @@
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+frontend/.env
+outreach/.env.outreach
+outreach/.pw_profile/
+outreach/.pw_profile_personal/
+!.env.example
+!outreach/.env.outreach.example
+
+# Personal / unrelated files
+outreach/
+outreach-monitor/
+.github/workflows/startup_monitor.yml
+Shashwat_Trigunayat_Resume.pdf
+HiPC_2026_Poster.pdf
+screenshots/
+
+# Python / SAM / Node / Video
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.aws-sam/
+samconfig.toml
+node_modules/
+dist/
+frontend/dist.zip
+video/node_modules/
+video/out/
+video/output/*.mp4
+video-production/output/*.mp4
+video-production/output/render.log

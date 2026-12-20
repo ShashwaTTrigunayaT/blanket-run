@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Updates — Blanket Run</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FAF7F2',
+        'on-background': '#14213D',
+        'surface': '#FFFFFF',
+        'on-surface': '#14213D',
+        'surface-subtle': '#F3F0EB',
+        'on-surface-variant': '#5C677D',
+        'primary': '#D9570B',
+        'on-primary': '#171717',
+        'primary-tint': '#FFEDE7',
+        'on-primary-tint': '#7D2D00',
+        'success': '#1B7F4D',
+        'on-success': '#FFFFFF',
+        'success-tint': '#E7F5EE',
+        'error': '#B3261E',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FDECEA',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-tint': '#FFF5DB',
+        'border': '#E5DED3',
+        'outline': '#5C677D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'button': '8px',
+        'card': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page': '16px',
+      },
+      fontFamily: {
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'section': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'small': ['"Noto Sans"', 'sans-serif'],
+        'badge': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'section-md': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'small-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'badge-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] w-full flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left sidebar: 84px Compact Navy Rail -->
+    <aside class="w-[84px] shrink-0 bg-on-background text-surface flex flex-col items-center min-h-[1024px] py-md gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <a href="../desktop-tonight/Tonight.html" aria-label="Blanket Run Home" class="w-11 h-11 rounded-card bg-primary flex items-center justify-center text-on-primary shadow-sm">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volunteer_activism</span>
+      </a>
+
+      <nav aria-label="Coordinator navigation" class="w-full px-xs flex flex-col gap-xs">
+        <a href="../desktop-tonight/Tonight.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">nights_stay</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Tonight</span>
+        </a>
+        <a href="../desktop-board/Board.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Board</span>
+        </a>
+        <a href="../desktop-inbox/Inbox.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Inbox</span>
+        </a>
+        <a href="../desktop-reports/Reports.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_location_alt</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Reports</span>
+        </a>
+        <a href="../desktop-stock/Stock.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Stock</span>
+        </a>
+        <a href="../desktop-needs/Needs.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_late</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Needs</span>
+        </a>
+        <a href="../desktop-places/Places.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">place</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Places</span>
+        </a>
+        <a href="../desktop-visits/Visits.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Visits</span>
+        </a>
+        <a href="../desktop-people/People.html" class="min-h-14 py-xs px-xs rounded-button text-border hover:bg-surface/10 hover:text-surface flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">People</span>
+        </a>
+        <a href="../desktop-updates/Updates.html" aria-current="page" class="min-h-14 py-xs px-xs rounded-button bg-surface text-on-background shadow-sm flex flex-col items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px] text-on-primary-tint" aria-hidden="true">notifications</span>
+          <span class="font-badge text-badge-sm leading-none" data-design-text-token="badge-sm">Updates</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top bar: 64px -->
+      <header class="h-16 bg-surface border-b border-border px-xl flex items-center justify-between gap-lg shrink-0">
+        <div class="flex items-center gap-md">
+          <span class="font-section text-section-md text-on-surface-variant" data-design-text-token="section-md">Blanket Run</span>
+          <span class="text-border">/</span>
+          <h1 class="font-title text-title-lg text-on-background">
+            <span data-design-text-token="title-lg">Updates</span>
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <label class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search places, people, items" class="min-h-[48px] w-[280px] pl-10 pr-md bg-background border border-border rounded-button font-small text-small-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <a href="../desktop-updates/Updates.html" aria-label="Alerts, 1 unread" class="relative min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-button text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-error"></span>
+          </a>
+
+          <div class="inline-flex items-center bg-background border border-border rounded-button p-xs gap-xs" role="group" aria-label="Language switch">
+            <button type="button" class="min-h-[36px] px-md rounded-sm bg-on-background text-surface font-small text-small-sm">English</button>
+            <button type="button" class="min-h-[36px] px-md rounded-sm text-on-surface-variant font-small text-small-sm">Hindi</button>
+          </div>
+
+          <button type="button" aria-label="Profile: Asha" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center">
+            <span class="w-9 h-9 rounded-full bg-primary-tint text-on-primary-tint font-label text-label-lg inline-flex items-center justify-center border border-border">A</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="p-xl flex flex-col gap-xl max-w-[960px] w-full">
+        <!-- Filters -->
+        <div class="flex items-center gap-md">
+          <select aria-label="Filter by place" class="min-h-[40px] px-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface">
+            <option>All places</option>
+            <option>Station Road Shelter</option>
+            <option>Riverside Shelter</option>
+            <option>Library Block</option>
+          </select>
+          <select aria-label="Filter by person" class="min-h-[40px] px-md bg-surface border border-border rounded-button font-small text-small-sm text-on-surface">
+            <option>All people</option>
+            <option>Asha</option>
+            <option>Ravi</option>
+            <option>Neha</option>
+            <option>Imran</option>
+          </select>
+        </div>
+
+        <!-- TODAY group -->
+        <section class="flex flex-col gap-md" aria-label="Today updates">
+          <h2 class="font-badge text-badge-sm text-on-surface-variant uppercase" data-design-text-token="badge-sm">Today</h2>
+
+          <div class="flex flex-col gap-md border-l-2 border-border pl-lg ml-sm">
+            <article class="relative bg-surface border border-border rounded-card p-lg shadow-sm flex flex-col gap-xs">
+              <span class="w-3 h-3 rounded-full bg-primary absolute -left-[25px] top-6 ring-4 ring-background" aria-hidden="true"></span>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-small text-small-sm text-on-surface-variant tabular-nums">8:42 PM · Neha</span>
+                <a href="../desktop-board/Board.html" class="font-small text-small-sm text-on-primary-tint font-semibold hover:underline">View pickup</a>
+              </div>
+              <h3 class="font-label text-label-lg text-on-surface">Marked Station Road Shelter blankets x20 as on the way</h3>
+              <p class="font-small text-small-sm text-on-surface-variant"><strong>Why:</strong> pickup started at Campus Store.</p>
+              <p class="font-small text-small-sm text-on-surface-variant"><strong>Affects:</strong> Station Road Shelter</p>
+            </article>
+
+            <article class="relative bg-surface border border-border rounded-card p-lg shadow-sm flex flex-col gap-xs">
+              <span class="w-3 h-3 rounded-full bg-success absolute -left-[25px] top-6 ring-4 ring-background" aria-hidden="true"></span>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-small text-small-sm text-on-surface-variant tabular-nums">8:20 PM · Asha</span>
+                <a href="../desktop-board/Board.html" class="font-small text-small-sm text-on-primary-tint font-semibold hover:underline">View pickup</a>
+              </div>
+              <h3 class="font-label text-label-lg text-on-surface">Approved Riverside Shelter report, blankets x15</h3>
+              <p class="font-small text-small-sm text-on-surface-variant"><strong>Why:</strong> nearby families reported no blankets.</p>
+              <p class="font-small text-small-sm text-on-surface-variant"><strong>Affects:</strong> Riverside Shelter</p>
+            </article>
+
+            <article class="relative bg-surface border border-border rounded-card p-lg shadow-sm flex flex-col gap-xs">
+              <span class="w-3 h-3 rounded-full bg-error absolute -left-[25px] top-6 ring-4 ring-background" aria-hidden="true"></span>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-small text-small-sm text-on-surface-variant tabular-nums">7:50 PM · Ravi</span>
+                <a href="../desktop-board/Board.html" class="font-small text-small-sm text-on-primary-tint font-semibold hover:underline">View pickup</a>
+              </div>
+              <h3 class="font-label text-label-lg text-on-surface">Rejected a jacket report at Station Road Shelter</h3>
+              <p class="font-small text-small-sm text-on-surface-variant"><strong>Why:</strong> duplicate of an existing report.</p>
+              <p class="font-small text-small-sm text-on-surface-variant"><strong>Affects:</strong> Station Road Shelter</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- YESTERDAY group -->
+        <section class="flex flex-col gap-md" aria-label="Yesterday updates">
+          <h2 class="font-badge text-badge-sm text-on-surface-variant uppercase" data-design-text-token="badge-sm">Yesterday</h2>
+
+          <div class="flex flex-col gap-md border-l-2 border-border pl-lg ml-sm">
+            <article class="relative bg-surface border border-border rounded-card p-lg shadow-sm flex flex-col gap-xs">
+              <span class="w-3 h-3 rounded-full bg-outline absolute -left-[25px] top-6 ring-4 ring-background" aria-hidden="true"></span>
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-small text-small-sm text-on-surface-variant tabular-nums">9:15 PM · Imran</span>
+                <a href="../desktop-board/Board.html" class="font-small text-small-sm text-on-primary-tint font-semibold hover:underline">View pickup</a>
+              </div>
+              <h3 class="font-label text-label-lg text-on-surface">Cancelled the library drop</h3>
+              <p class="font-small text-small-sm text-on-surface-variant"><strong>Why:</strong> volunteer unavailable.</p>
+              <p class="font-small text-small-sm text-on-surface-variant"><strong>Affects:</strong> Library Block</p>
+            </article>
+          </div>
+        </section>
+
+        <p class="font-small text-small-sm text-on-surface-variant">Invented sample data for design only.</p>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

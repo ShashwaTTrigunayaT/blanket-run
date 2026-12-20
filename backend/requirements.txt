@@ -1,0 +1,2 @@
+# Runtime dependencies are packaged in DepsLayer (layers/deps/requirements.txt).
+# boto3 is provided by the AWS Lambda Python 3.12 runtime.
