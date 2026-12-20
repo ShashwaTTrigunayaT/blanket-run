@@ -105,7 +105,6 @@ npm run dev
 ---
 
 ## Attribution & Licenses
-- **AI Coding & Design Tools Used:** Antigravity AI coding assistant (Google DeepMind) and **Google Stitch** (UI design mockups in `User Interface/`, regenerated into React/Tailwind after Dec 17, 8:00 AM IST).
 - **Open-Source Libraries & Assets:**
   - Backend: `boto3` (Apache-2.0), `networkx` (BSD-3-Clause), `requests` (Apache-2.0), `pytest` (MIT)
   - Frontend: `react` & `react-dom` (MIT), `vite` (MIT), `tailwindcss` (MIT), `Noto Sans` (OFL-1.1), `Material Symbols Outlined` (Apache-2.0)
